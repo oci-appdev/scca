@@ -9,8 +9,8 @@ C1=ocid1.compartment.oc2..one; C2=ocid1.compartment.oc2..empty
 DOMAIN=ocid1.domain.oc2..fixture; GROUP=ocid1.group.oc2..fixture
 printf '%s\n' "$TENANCY_OCID" "$C1" "$C2" > "$T/independent"
 printf '%s\n' "$GROUP" > "$T/groups"
-printf '["Allow group auditor to inspect instances in compartment SCCA"]\n' > "$T/approved/policy-a.json"
-printf '["Allow group auditor to read volumes in compartment SCCA"]\n' > "$T/approved/policy-c.json"
+APPROVED="$T/approved/oci-auditors-readonly.json"
+printf '["Allow group auditor to inspect instances in compartment SCCA","Allow group auditor to read volumes in compartment SCCA"]\n' > "$APPROVED"
 cat > "$T/bin/oci" <<'MOCK'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -22,14 +22,17 @@ compartment)
 policy)
   case $5 in
   *..fixture)
-    printf '{"data":[{"name":"Auditors-A-SCCA-Inventory","statements":["Allow group auditor to inspect instances in compartment SCCA"]},{"name":"Auditors-C-SCCA-Configuration","statements":["Allow group auditor to read volumes in compartment SCCA"]}]}' ;;
+    printf '{"data":[{"name":"OCI-Auditors-ReadOnly","statements":["Allow group auditor to inspect instances in compartment SCCA","Allow group auditor to read volumes in compartment SCCA"]}]}' ;;
   *..empty)
     case ${CASE:-ok} in
     blank) exit 0;; failed) exit 7;; malformed) printf 'not json';; whitespace) printf '   ';; multi) printf '{"data":[]}{"data":[]}';; null) printf '{"data":null}';; *) printf '{"data":[]}';; esac ;;
   *..one)
     case ${CASE:-ok} in
     extra) printf '{"data":[{"name":"Other","statements":["Allow group id ocid1.group.oc2..fixture to inspect instances in compartment SCCA"]}]}' ;;
-    lookalike) printf '{"data":[{"name":"Auditors-A-SCCA-Inventory","statements":["Allow group SCCA-Auditors/Auditors-ReadOnly to inspect instances in compartment SCCA"]}]}' ;;
+    lookalike) printf '{"data":[{"name":"OCI-Auditors-ReadOnly","statements":["Allow group SCCA-Auditors/OCI_Auditors to inspect instances in compartment SCCA"]}]}' ;;
+    legacy) printf '{"data":[{"name":"Auditors-A-SCCA-Inventory","statements":["Allow group SCCA-Auditors/Auditors-ReadOnly to inspect instances in compartment SCCA"]}]}' ;;
+    legacygroup) printf '{"data":[{"name":"Other","statements":["Allow group Auditors-IAM-Evidence to read audit-events in tenancy"]}]}' ;;
+    baregroup) printf '{"data":[{"name":"Other","statements":["Allow group OCI_Auditors to read buckets in compartment SCCA"]}]}' ;;
     *) printf '{"data":[]}' ;; esac ;;
   *) exit 99;; esac ;;
 *) exit 99;; esac
@@ -50,9 +53,15 @@ export ALLOW_EMPTY_POLICY_STDOUT=1; ok scan blank_optin; I=$(inv blank_optin); [
 for mode in failed malformed whitespace multi null missing; do export CASE=$mode; fail scan "$mode"; I=$(inv "$mode"); [[ ! -e $I/SCAN_COMPLETE ]]; fail check1 "$I"; fail check2 "$I"; done
 export CASE=extra; ok scan extra; I=$(inv extra); ok check1 "$I"; fail check2 "$I"
 export CASE=lookalike; ok scan lookalike; I=$(inv lookalike); fail check1 "$I"; fail check2 "$I"
-export CASE=ok; I=$(inv ok); printf '["different approved statement"]\n' > "$T/approved/policy-c.json"; fail check1 "$I"
-# A policy moved between root policy names must not pass pooled statement comparison.
-printf '["Allow group auditor to read volumes in compartment SCCA"]\n' > "$T/approved/policy-a.json"
-printf '["Allow group auditor to inspect instances in compartment SCCA"]\n' > "$T/approved/policy-c.json"; fail check1 "$I"
+export CASE=legacy; ok scan legacy; I=$(inv legacy); fail check1 "$I"; fail check2 "$I"
+# Grants that name a retired v1.6 group, or OCI_Auditors without the domain prefix, are reported.
+for mode in legacygroup baregroup; do export CASE=$mode; ok scan "$mode"; I=$(inv "$mode"); ok check1 "$I"; fail check2 "$I"; done
+export CASE=ok; I=$(inv ok)
+# Statement order in the approved file does not matter.
+printf '["Allow group auditor to read volumes in compartment SCCA","Allow group auditor to inspect instances in compartment SCCA"]\n' > "$APPROVED"; ok check1 "$I"
+# A missing, extra or changed approved statement fails.
+printf '["Allow group auditor to inspect instances in compartment SCCA"]\n' > "$APPROVED"; fail check1 "$I"
+printf '["different approved statement"]\n' > "$APPROVED"; fail check1 "$I"
+rm "$APPROVED"; fail check1 "$I"
 printf '\n' > "$T/groups"; fail check2 "$I"
 echo "PASS: $pass offline assertions (plus shell syntax and completion-marker checks); zero real OCI calls"
