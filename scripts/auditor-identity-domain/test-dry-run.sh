@@ -22,7 +22,13 @@ compartment)
 policy)
   case $5 in
   *..fixture)
-    printf '{"data":[{"name":"OCI-Auditors-ReadOnly","statements":["Allow group auditor to inspect instances in compartment SCCA","Allow group auditor to read volumes in compartment SCCA"]}]}' ;;
+    if [[ ${CASE:-ok} == default_* ]]; then
+      jq -n --arg a "Allow group 'Default'/'OCI_Auditors' to inspect all-resources in compartment SCCA" \
+            --arg b "Allow group 'Default'/'OCI_Auditors' to read instances in compartment SCCA" \
+            '{data:[{name:"OCI-Auditors-ReadOnly",statements:[$a,$b]}]}'
+    else
+      printf '{"data":[{"name":"OCI-Auditors-ReadOnly","statements":["Allow group auditor to inspect instances in compartment SCCA","Allow group auditor to read volumes in compartment SCCA"]}]}'
+    fi ;;
   *..empty)
     case ${CASE:-ok} in
     blank) exit 0;; failed) exit 7;; malformed) printf 'not json';; whitespace) printf '   ';; multi) printf '{"data":[]}{"data":[]}';; null) printf '{"data":null}';; *) printf '{"data":[]}';; esac ;;
@@ -33,6 +39,11 @@ policy)
     legacy) printf '{"data":[{"name":"Auditors-A-SCCA-Inventory","statements":["Allow group SCCA-Auditors/Auditors-ReadOnly to inspect instances in compartment SCCA"]}]}' ;;
     legacygroup) printf '{"data":[{"name":"Other","statements":["Allow group Auditors-IAM-Evidence to read audit-events in tenancy"]}]}' ;;
     baregroup) printf '{"data":[{"name":"Other","statements":["Allow group OCI_Auditors to read buckets in compartment SCCA"]}]}' ;;
+    default_qualified) jq -n --arg x "Allow group 'Default'/'OCI_Auditors' to read buckets in compartment SCCA" '{data:[{name:"Other",statements:[$x]}]}' ;;
+    default_bare) printf '{"data":[{"name":"Other","statements":["Allow group OCI_Auditors to manage all-resources in tenancy"]}]}' ;;
+    default_group_ocid) printf '{"data":[{"name":"Other","statements":["Allow group id ocid1.group.oc2..fixture to read buckets in compartment SCCA"]}]}' ;;
+    default_domain_ocid) printf '{"data":[{"name":"Other","statements":["Allow any-user to inspect compartments in tenancy where request.principal.id = '\''ocid1.domain.oc2..fixture'\''"]}]}' ;;
+    default_broad) printf '{"data":[{"name":"Other","statements":["Allow any-user to inspect compartments in tenancy"]}]}' ;;
     *) printf '{"data":[]}' ;; esac ;;
   *) exit 99;; esac ;;
 *) exit 99;; esac
@@ -64,4 +75,15 @@ printf '["Allow group auditor to inspect instances in compartment SCCA"]\n' > "$
 printf '["different approved statement"]\n' > "$APPROVED"; fail check1 "$I"
 rm "$APPROVED"; fail check1 "$I"
 printf '\n' > "$T/groups"; fail check2 "$I"
+# Option B: exact Default policy, unauthorized additional grants, broad-grant diagnostic.
+printf '%s\n' "$GROUP" > "$T/groups"
+jq -n --arg a "Allow group 'Default'/'OCI_Auditors' to inspect all-resources in compartment SCCA" \
+      --arg b "Allow group 'Default'/'OCI_Auditors' to read instances in compartment SCCA" '[$a,$b]' > "$APPROVED"
+export CASE=default_ok; ok scan default_ok; I=$(inv default_ok); ok check1 "$I"; ok check2 "$I"
+for mode in default_qualified default_bare default_group_ocid default_domain_ocid; do
+  export CASE=$mode; ok scan "$mode"; I=$(inv "$mode"); ok check1 "$I"; fail check2 "$I"
+done
+export CASE=default_broad; ok scan default_broad; I=$(inv default_broad); ok check1 "$I"; ok check2 "$I"
+# Broad grants remain a mandatory manual review; literal check2 cannot prove effective access.
+ok grep -F 'Allow any-user to inspect compartments in tenancy' "$I/matches.tsv"
 echo "PASS: $pass offline assertions (plus shell syntax and completion-marker checks); zero real OCI calls"
