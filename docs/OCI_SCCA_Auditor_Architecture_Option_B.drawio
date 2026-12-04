@@ -1,0 +1,851 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device" compressed="false">
+  <diagram id="option-b-1" name="01 Option B logical">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-2" value="Reuse the Default identity domain" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-3" value="One new auditor OU and security group; existing AD FS, Windows Server and AD Bridge remain shared." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-5" value="01 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#176B9D;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="650" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-7" value="ON-PREMISES / EXISTING AGENCY ICAM" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="618" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#B54032;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="750" y="155" width="645" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-9" value="OCI GOVERNMENT CLOUD / DEFAULT DOMAIN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="766" y="163" width="613" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="225" width="230" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-11" value="Auditor workstation" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="232" width="212" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-12" value="CAC/PIV + PIN&#10;Approved network" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="265" width="206" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-13" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="425" y="225" width="240" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-14" value="Existing AD FS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="434" y="232" width="222" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-15" value="Existing relying party if present&#10;Enforce auditor CAC/PIV" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="437" y="265" width="216" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-16" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#16324A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="420" width="230" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-17" value="Active Directory" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="427" width="212" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-18" value="New OU: OCI_Auditors&#10;Group: OCI_Auditors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="460" width="206" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-19" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="425" y="420" width="240" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-20" value="Existing AD Bridge" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="434" y="427" width="222" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-21" value="Existing Windows Server&#10;Add approved OU scope" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="437" y="460" width="216" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-22" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="225" width="270" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-23" value="Default identity domain" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="789" y="232" width="252" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-24" value="SAML validation&#10;Auditor-specific sign-on rules" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="792" y="265" width="246" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-25" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="420" width="270" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-26" value="OCI_Auditors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="789" y="427" width="252" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-27" value="Synced users and group&#10;No other elevated roles" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="792" y="460" width="246" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-28" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="420" width="265" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-29" value="Read-only IAM policy" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1109" y="427" width="247" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-30" value="OCI-Auditors-ReadOnly&#10;SCCA compartment only" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1112" y="460" width="241" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-31" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#28734B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="225" width="265" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-32" value="OCI Console" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#28734B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1109" y="232" width="247" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-33" value="SCCA inventory and&#10;approved configuration" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1112" y="265" width="241" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-34" edge="1" parent="1" source="p1-10" target="p1-13" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-35" value="HTTPS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="242" width="110" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-36" edge="1" parent="1" source="p1-13" target="p1-22" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=7 5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-37" value="SAML" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="685" y="242" width="80" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-38" edge="1" parent="1" source="p1-16" target="p1-19" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-39" value="LDAPS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="438" width="110" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-40" edge="1" parent="1" source="p1-19" target="p1-25" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-41" value="HTTPS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="675" y="438" width="100" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-42" edge="1" parent="1" source="p1-25" target="p1-28" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-43" edge="1" parent="1" source="p1-28" target="p1-31" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-44" edge="1" parent="1" source="p1-22" target="p1-31" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-45" edge="1" parent="1" source="p1-25" target="p1-22" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-46" value="Existing AD FS and bridge settings must remain compatible. No second bridge or Windows instance." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="565" width="580" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-47" value="Existing Default users and administrators retain their current paths. Shared production change boundary." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="565" width="585" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-48" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-49" value="Decision gate" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-50" value="Reuse is conditional on G1-G11; no installation or production change is authorized by this diagram. Option A remains the isolated alternative." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="option-b-2" name="02 A versus B">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-2" value="Architecture decision | Option A vs Option B" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-3" value="Both options retain one OCI_Auditors group, one SCCA-scoped read-only policy and CAC/PIV authentication." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-5" value="02 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#176B9D;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="650" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-7" value="OPTION A  /  DEDICATED DOMAIN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="618" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#087E83;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="745" y="155" width="650" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-9" value="OPTION B  /  SHARED DEFAULT DOMAIN" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="761" y="163" width="618" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="220" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-11" value="Existing AD / AD FS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="227" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-12" value="New relying party trust" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="260" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-13" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="343" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-14" value="New Windows member server" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="350" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-15" value="New AD Bridge; Support confirmation" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="383" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-16" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="466" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-17" value="SCCA-Auditors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="473" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-18" value="Separate domain controls and recovery" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="506" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-19" edge="1" parent="1" source="p2-10" target="p2-13" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-20" edge="1" parent="1" source="p2-13" target="p2-16" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-21" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="220" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-22" value="Existing AD / AD FS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="784" y="227" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-23" value="Add auditor OU; shared trust if present" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="787" y="260" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-24" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="343" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-25" value="Existing Windows Server" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="784" y="350" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-26" value="Existing bridge; preserve settings" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="787" y="383" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-27" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="466" width="590" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-28" value="Default domain" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="784" y="473" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-29" value="Auditor-only rules; existing users retained" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="787" y="506" width="566" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-30" edge="1" parent="1" source="p2-21" target="p2-24" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-31" edge="1" parent="1" source="p2-24" target="p2-27" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-32" value="Stronger isolation; additional server, asset approval and Support confirmation." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="590" width="590" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-33" value="No new server; higher production change risk and more regression testing." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="775" y="590" width="590" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-34" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-35" value="ISSO decision" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-36" value="Prefer Option A if the additional server can be approved in time. Option B is conditional on all gates, approved exceptions and successful validation." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="option-b-3" name="03 Network paths">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-2" value="Existing connectivity and shared services" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-3" value="No new inbound OCI-to-AD connection. Confirm actual realm endpoints, firewall paths and certificate mode." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-5" value="03 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#176B9D;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="875" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-7" value="AGENCY NETWORK / EXISTING ASSETS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="843" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#B54032;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="975" y="155" width="420" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-9" value="OCI GOVERNMENT CLOUD" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="991" y="163" width="388" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="230" width="235" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-11" value="Auditor browser" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="237" width="217" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-12" value="HTTPS 443 to OCI&#10;CAC/PIV to AD FS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="270" width="211" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-13" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="230" width="235" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-14" value="AD FS / approved WAP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="389" y="237" width="217" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-15" value="HTTPS 443; certificate&#10;443 or 49443 as configured" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="392" y="270" width="211" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-16" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#16324A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="230" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-17" value="Domain controllers" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="689" y="237" width="192" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-18" value="AD services&#10;LDAPS 636" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="692" y="270" width="186" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-19" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="380" y="445" width="235" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-20" value="Existing bridge host" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="389" y="452" width="217" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-21" value="Existing Windows Server&#10;Preserve bridge settings" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="392" y="485" width="211" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-22" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#536879;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="445" width="210" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-23" value="Agency services" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="689" y="452" width="192" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-24" value="DNS / time / PKI&#10;CRL or OCSP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="692" y="485" width="186" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-25" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="230" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-26" value="Console / Default domain" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1014" y="237" width="342" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-27" value="Browser HTTPS 443&#10;Approved agency egress" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1017" y="270" width="336" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-28" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="445" width="360" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-29" value="Default domain URL" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1014" y="452" width="342" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-30" value="Existing outbound HTTPS 443&#10;Approved proxy if used" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1017" y="485" width="336" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-31" edge="1" parent="1" source="p3-10" target="p3-13" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-32" value="TLS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="310" y="242" width="70" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-33" edge="1" parent="1" source="p3-13" target="p3-16" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-34" edge="1" parent="1" source="p3-19" target="p3-16" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="497.5" y="382" />
+              <mxPoint x="785" y="382" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-35" value="LDAPS 636" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="650" y="380" width="150" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-36" edge="1" parent="1" source="p3-19" target="p3-22" style="edgeStyle=none;html=1;strokeColor=#536879;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-37" value="DNS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="616" y="459" width="64" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-38" edge="1" parent="1" source="p3-10" target="p3-25" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=7 5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="335" y="280" />
+              <mxPoint x="335" y="215" />
+              <mxPoint x="955" y="215" />
+              <mxPoint x="955" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-39" value="Browser HTTPS 443" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="193" width="280" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-40" edge="1" parent="1" source="p3-19" target="p3-28" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="495" />
+              <mxPoint x="645" y="610" />
+              <mxPoint x="955" y="610" />
+              <mxPoint x="955" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p3-41" value="Outbound HTTPS 443" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="710" y="584" width="240" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-42" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-43" value="Network safety" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p3-44" value="Reuse approved paths; do not re-point, reinstall or change the existing bridge authentication settings. Confirm DNS, TLS trust, certificate validation and egress allowlists." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="option-b-4" name="04 Authentication rules">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p4-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-2" value="Default sign-on | Auditor-specific rules" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-3" value="The shared domain must not inherit the dedicated-domain deny-all fallback. Existing rules stay below the auditor-only rules." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-5" value="04 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#176B9D;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="435" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-7" value="IDENTITY PROVIDER / AD FS" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="403" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#B54032;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="505" y="155" width="475" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-9" value="DEFAULT CONSOLE SIGN-ON POLICY" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="521" y="163" width="443" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#087E83;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="155" width="390" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-11" value="OUTCOMES" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1021" y="163" width="358" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-12" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="220" width="375" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-13" value="Auditor-specific IdP rule" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="227" width="357" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-14" value="OCI_Auditors members&#10;AD FS only; no fallback" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="260" width="351" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-15" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="390" width="375" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-16" value="Existing AD FS trust" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="397" width="357" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-17" value="CAC/PIV enforced for auditors&#10;Preserve existing user controls" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="430" width="351" height="57" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-18" edge="1" parent="1" source="p4-12" target="p4-15" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-19" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#28734B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="220" width="415" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-20" value="B-R1 | Auditor allow" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#28734B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="227" width="397" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-21" value="Member + AD FS + approved network&#10;Allow; prompt for reauthentication" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="260" width="391" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-22" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="375" width="415" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-23" value="B-R2 | Auditor deny" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="382" width="397" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-24" value="Member of OCI_Auditors&#10;Deny if B-R1 did not match" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="415" width="391" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-25" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#536879;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="520" width="415" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-26" value="Existing rules" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="527" width="397" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-27" value="Non-auditors continue unchanged&#10;Preserve order and contents" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="560" width="391" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-28" edge="1" parent="1" source="p4-19" target="p4-22" style="edgeStyle=none;html=1;strokeColor=#536879;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-29" value="No match" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="660" y="340" width="165" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-30" edge="1" parent="1" source="p4-22" target="p4-25" style="edgeStyle=none;html=1;strokeColor=#536879;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-31" value="No match" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="660" y="487" width="165" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-32" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#28734B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="220" width="330" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-33" value="Auditor allowed" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#28734B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="227" width="312" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-34" value="Read-only SCCA access&#10;Only if all controls pass" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1047" y="260" width="306" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-35" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="375" width="330" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-36" value="Auditor denied" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="382" width="312" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-37" value="Other sign-in methods or&#10;unapproved network" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1047" y="415" width="306" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-38" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#536879;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="520" width="330" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-39" value="Existing user" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1044" y="527" width="312" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-40" value="Original authentication&#10;and access controls" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1047" y="560" width="306" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-41" edge="1" parent="1" source="p4-19" target="p4-32" style="edgeStyle=none;html=1;strokeColor=#28734B;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-42" edge="1" parent="1" source="p4-22" target="p4-35" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-43" edge="1" parent="1" source="p4-25" target="p4-38" style="edgeStyle=none;html=1;strokeColor=#536879;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-44" edge="1" parent="1" source="p4-15" target="p4-19" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="442.5" />
+              <mxPoint x="475" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p4-45" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-46" value="Fail closed" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p4-47" value="If AD FS-only routing or CAC/PIV cannot be enforced, stop Option B. Reauthentication is not AC-12 session termination; any session-duration gap needs formal risk acceptance." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="option-b-5" name="05 Onboarding">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p5-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-2" value="Provision users before assigning access" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-3" value="Use a dedicated auditor OU or approved user scope independent of OCI_Auditors group membership." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-5" value="05 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#176B9D;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="430" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-7" value="AD ADMINISTRATOR" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="398" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#B54032;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="505" y="155" width="430" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-9" value="OCI IAM ADMINISTRATOR" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="521" y="163" width="398" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#087E83;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="965" y="155" width="430" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-11" value="SECURITY VALIDATION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="981" y="163" width="398" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-12" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="220" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-13" value="1  Prepare auditor account" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="227" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-14" value="Add to approved auditor OU&#10;Do not add to OCI_Auditors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="260" width="346" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-15" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="220" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-16" value="2  Existing bridge import" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="227" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-17" value="Verify exact new accounts/groups&#10;Preserve all existing filters" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="260" width="346" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-18" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="355" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-19" value="3  Lock credentials" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="362" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-20" value="No local password / API credentials&#10;No other privileged memberships" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="395" width="346" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-21" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="995" y="355" width="370" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-22" value="4  Verify and approve" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="362" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-23" value="Resync preserves locks&#10;Compare exact identity inventory" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1007" y="395" width="346" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-24" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#176B9D;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="515" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-25" value="5  Assign OCI_Auditors" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#176B9D;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="522" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-26" value="Add approved locked account&#10;Only after gate passes" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="555" width="346" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-27" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="535" y="515" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-28" value="6  Sync membership" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="544" y="522" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-29" value="Confirm expected group OCID&#10;Check effective IAM grants" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="547" y="555" width="346" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-30" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#28734B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="995" y="515" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-31" value="7  Validate sign-in" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#28734B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1004" y="522" width="352" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-32" value="CAC/PIV + approved network&#10;Read-only; non-auditors unaffected" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1007" y="555" width="346" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-33" edge="1" parent="1" source="p5-12" target="p5-15" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-34" edge="1" parent="1" source="p5-15" target="p5-18" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-35" edge="1" parent="1" source="p5-18" target="p5-21" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-36" edge="1" parent="1" source="p5-21" target="p5-24" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="485" />
+              <mxPoint x="260" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p5-37" edge="1" parent="1" source="p5-24" target="p5-27" style="edgeStyle=none;html=1;strokeColor=#176B9D;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-38" edge="1" parent="1" source="p5-27" target="p5-30" style="edgeStyle=none;html=1;strokeColor=#087E83;strokeWidth=2.4;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-39" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-40" value="Activation order" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p5-41" value="Stage auditor-only OCI sign-on and IdP rules first; then approved AD FS changes; then add the locked pilot to OCI_Auditors and sync. Never lock an existing work account used for other duties." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="option-b-6" name="06 Recovery and gates">
+    <mxGraphModel dx="1440" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="850" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p6-1" value="OCI GOVERNMENT CLOUD  /  SCCA ARCHITECTURE DECISION" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="20" width="1350" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-2" value="Shared-domain recovery and decision gates" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=34;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="48" width="1350" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-3" value="Protect existing administrator access, verify emergency revocation, and separate read-only preflight from pilot testing." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="99" width="1350" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-4" value="OPTION B  |  SCCA-IAM-AUD-002 v1.1  |  PROPOSED - ISSO decision and live validation pending" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#536879;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="790" width="1250" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-5" value="06 / 06" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="790" width="85" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-6" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#B54032;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="45" y="155" width="650" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-7" value="CHANGE CONTROL AND RECOVERY" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61" y="163" width="618" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-8" value="" style="rounded=1;arcSize=8;html=1;fillColor=#F8FAFC;strokeColor=#087E83;strokeWidth=1.6;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="745" y="155" width="650" height="510" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-9" value="G1-G11  /  DECISION CHECKLIST" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="761" y="163" width="618" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-10" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#16324A;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="215" width="590" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-11" value="Before change" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#16324A;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="222" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-12" value="Export bridge, AD FS, sign-on and IdP settings; test independent break-glass" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="255" width="566" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-13" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="330" width="590" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-14" value="Revoke auditor access" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="337" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-15" value="Remove AD group; sync; revoke active OCI access; verify denial and timing" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="370" width="566" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-16" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#B54032;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="75" y="445" width="590" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-17" value="Emergency / rollback" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#B54032;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="84" y="452" width="572" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-18" value="Contain auditor policy if needed; restore exact originals; do not disable shared AD FS trust" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="87" y="485" width="566" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-19" edge="1" parent="1" source="p6-10" target="p6-13" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-20" edge="1" parent="1" source="p6-13" target="p6-16" style="edgeStyle=none;html=1;strokeColor=#B54032;strokeWidth=2.4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-21" value="Regression: test tenancy administrator, break-glass and ordinary federated user; verify no revoked access returns." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#536879;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="565" width="590" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-22" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="216" width="590" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-23" value="G1-G3" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="221" width="125" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-24" value="Default bridge; federated on / local off; writeback approval" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="221" width="430" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-25" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="297" width="590" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-26" value="G4-G5" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="302" width="125" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-27" value="Exact OU scope and read-only service account access" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="302" width="430" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-28" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="378" width="590" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-29" value="G6-G8" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="383" width="125" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-30" value="AD FS controls; auditor-only sign-on and IdP rule" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="383" width="430" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-31" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="459" width="590" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-32" value="G9-G10" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="464" width="125" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-33" value="Effective grants and independent recovery" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="464" width="430" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-34" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#087E83;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="775" y="540" width="590" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-35" value="G11" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=19;fontColor=#087E83;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="790" y="545" width="125" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-36" value="ISSO decision; document conditions and risks" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="920" y="545" width="430" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-37" value="" style="rounded=1;arcSize=8;html=1;fillColor=#FFF8E9;strokeColor=#9A650B;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="687" width="1350" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-38" value="Status: proposed only" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=17;fontColor=#9A650B;fontStyle=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="694" width="1314" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="p6-39" value="Read-only evidence first; controlled pilot and regression tests require change authorization. No live tests or ATO approval. Selected architecture becomes runbook v2.0." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#16324A;fontStyle=0;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="63" y="721" width="1314" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
