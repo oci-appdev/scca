@@ -1,6 +1,6 @@
 # SCCA auditor IAM preflight scripts
 
-Source: [Auditor Identity Domain v1.7](../../docs/OCI_SCCA_Auditor_Identity_Domain.docx), Steps 4 and 8a (single group `OCI_Auditors`, single policy `OCI-Auditors-ReadOnly`). These are standalone, read-only implementations with defensive changes, not a new runbook. No IAM changes are made. Use an approved administrator, never an auditor account. Bash, jq, standard Unix tools, OCI CLI for live inventory. Tests replace OCI CLI with a fixture executable; no tenancy access.
+Source: [Auditor Identity Domain v1.8](../../docs/OCI_SCCA_Auditor_Identity_Domain.docx) (scripts unchanged since v1.7), Steps 4 and 8a (single group `OCI_Auditors`, single policy `OCI-Auditors-ReadOnly`). These are standalone, read-only implementations with defensive changes, not a new runbook. No IAM changes are made. Use an approved administrator, never an auditor account. Bash, jq, standard Unix tools, OCI CLI for live inventory. Tests replace OCI CLI with a fixture executable; no tenancy access.
 
 ## Offline dry run
 
