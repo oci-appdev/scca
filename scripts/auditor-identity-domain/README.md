@@ -1,12 +1,14 @@
 # SCCA auditor IAM preflight scripts
 
-Source: [Auditor Identity Domain v1.8](../../docs/OCI_SCCA_Auditor_Identity_Domain.docx) (scripts unchanged since v1.7), Steps 4 and 8a (single group `OCI_Auditors`, single policy `OCI-Auditors-ReadOnly`). These are standalone, read-only implementations with defensive changes, not a new runbook. No IAM changes are made. Use an approved administrator, never an auditor account. Bash, jq, standard Unix tools, OCI CLI for live inventory. Tests replace OCI CLI with a fixture executable; no tenancy access.
+Sources: [Option A runbook — Auditor Identity Domain v1.8.2](../../docs/OCI_SCCA_Auditor_Identity_Domain.docx), Steps 4 and 8a (dedicated SCCA-Auditors domain), and [Option B runbook — Auditor Access in the Default Domain v1.2.1](../../docs/OCI_SCCA_Auditor_Identity_Domain_Option_B.docx), Steps 1g and 7 (Default domain). Both options use the single group `OCI_Auditors` and the single policy `OCI-Auditors-ReadOnly` (two baseline statements; optional reads need written ISSO approval). The three check scripts are unchanged since v1.7; `test-dry-run.sh` gained Default-domain fixtures in Option B v1.2. These are standalone, read-only implementations with defensive changes, not a new runbook. No IAM changes are made. Use an approved administrator, never an auditor account. Bash, jq, standard Unix tools, OCI CLI for live inventory. Tests replace OCI CLI with a fixture executable; no tenancy access.
 
 ## Offline dry run
 
 ```bash
 bash test-dry-run.sh
 ```
+
+Expected last line: `PASS: 62 offline assertions (plus shell syntax and completion-marker checks); zero real OCI calls`. Fixtures cover both options: Option A cases (failed, blank, malformed and empty CLI output; extra, lookalike and legacy grants; approved-file order, missing, changed and deleted) and Option B cases (exact `'Default'/'OCI_Auditors'` policy; Default-qualified, bare-group, group-OCID and domain-OCID grants that check 2 must flag; a broad `any-user` grant that check 2 does not flag but `matches.tsv` lists for manual review). Rerun from the reviewed commit before any pilot and keep the output with the ticket.
 
 ## Government realm execution (requires change authorization)
 
@@ -31,6 +33,8 @@ bash check-extra-auditor-grants.sh "$INV" "$DOMAIN_OCID" "$GROUP_OCIDS_FILE"
 ```
 
 Approved directory holds `oci-auditors-readonly.json` (nonempty JSON array of the exact approved statements). The group file holds the `OCI_Auditors` group OCID (one per line). Run both checks; both must exit zero, with no output. Nonzero means stop and investigate. Check 1 compares the exact root policy object and its statements; any `OCI-Auditors*` lookalike, a duplicate in another compartment, or a leftover v1.6 `Auditors-A..D` policy fails. Check 2 reports any other policy that mentions the auditor domain, `OCI_Auditors`, a v1.6 group name, the domain OCID or the group OCID. Neither replaces review of broad grants, conditions, aliases, cross-tenancy access, group memberships or effective privileges. Review `matches.tsv`, all policies, and obtain ISSO approval before enabling access.
+
+**Option B (Default domain).** Pass the Default domain OCID as `DOMAIN_OCID` and use the `'Default'/'OCI_Auditors'` statements in the approved file. A check 2 hit on the Default domain OCID in a policy unrelated to auditors may be closed only by a written ISSO disposition after an effective-access review shows it grants auditors nothing beyond `OCI-Auditors-ReadOnly`; keep the raw output with the disposition. Any hit on the `OCI_Auditors` name, the group OCID or a retired group name is remediated, not dispositioned. Do not edit the patterns to make a check pass.
 
 ## Empty compartments
 
