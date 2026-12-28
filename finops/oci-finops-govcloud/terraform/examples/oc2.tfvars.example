@@ -1,0 +1,23 @@
+# OC2, US Government Cloud. Copy to terraform/terraform.tfvars in a checkout used only for this realm.
+
+region           = "us-langley-1" # your tenancy's home region: us-langley-1, or us-luke-1
+tenancy_ocid     = "ocid1.tenancy.oc2..example"
+compartment_ocid = "ocid1.compartment.oc2..example"
+tenancy_name     = "my-agency"
+
+cost_source = "cost_csv" # focus, cost_csv or usage_api: use what scripts/preflight.py prints
+
+# DOCUMENTED CANDIDATE, not proven for infrastructure cost reports. Oracle publishes it for Fusion
+# usage reports. Uncomment only after IAM review. Not needed for usage_api.
+# usage_report_tenancy_ocid = "ocid1.tenancy.oc2..aaaaaaaa4vlmnfgntxkw6nrozdzlwupdfoat6a26jzdzilo4cpsou6jv6trq"
+# report_namespace          = "bling" # change it if preflight points at the namespace
+
+# Leave unset for the first apply. Set it after scripts/build_push.sh.
+# function_image = "ocir.us-langley-1.oci.oraclegovcloud.com/mynamespace/finops/collector:1.0.0"
+
+# schedule_enabled = false # if preflight cannot reach Resource Scheduler
+# kms_key_ocid     = "ocid1.key.oc2.us-langley-1.example"
+# subnet_ocid      = "ocid1.subnet.oc2.us-langley-1.example" # existing private subnet; must have no internet route
+
+alert_emails       = ["finops@example.gov"]
+monthly_budget_usd = 0
