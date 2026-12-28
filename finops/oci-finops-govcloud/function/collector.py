@@ -178,7 +178,8 @@ class Collector:
             yield obj, f"{base}{obj.name[len(prefix):]}"
 
     def _run_reports(self, existing, result):
-        candidates = [(o, n) for o, n in self._candidates() if o.name.endswith((".csv", ".csv.gz"))]
+        candidates = [(o, n if n.endswith(".gz") else n + ".gz")
+                      for o, n in self._candidates() if o.name.endswith((".csv", ".csv.gz"))]
         if not candidates:
             raise NoSourceData(
                 f"no {self.s.cost_source} reports in the last {self.s.lookback_days} days under namespace "
@@ -221,8 +222,7 @@ class Collector:
                 raise SchemaError(f"{obj.name}: {exc}") from exc
             # Unmodified Oracle bytes whenever the layout already matches.
             path = raw if identical and self._is_gzip(raw) else out
-            target = name if name.endswith(".gz") else name + ".gz"
-            self._put(target, path, {"source-etag": obj.etag or "", "source": self.s.cost_source}, result, rows, cost)
+            self._put(name, path, {"source-etag": obj.etag or "", "source": self.s.cost_source}, result, rows, cost)
 
     @staticmethod
     def _is_gzip(path):

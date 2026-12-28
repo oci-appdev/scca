@@ -1,0 +1,10 @@
+{
+  "name": "FocusObjectRule",
+  "compartmentId": "${compartment_ocid}",
+  "osNamespace": "${namespace}",
+  "osBucketName": "Cost_Usage_Reports",
+  "logGroupId": "${log_group}",
+  "logSourceName": "FOCUS_OCI",
+  "streamId": "${stream}",
+  "collectionType": "LIVE"
+}

@@ -6,6 +6,7 @@ import oci
 from fdk import response
 
 from collector import Collector, Settings
+from gov_regions import check_region
 
 logging.getLogger().setLevel(logging.INFO)
 
@@ -39,16 +40,19 @@ def usage_query(client, settings):
 def handler(ctx, data=None):
     cfg = dict(ctx.Config())
     signer = oci.auth.signers.get_resource_principals_signer()
-    settings = Settings.from_config(cfg, tenancy_ocid=getattr(signer, "tenancy_id", ""))
-    # Oracle keeps the reports, and the Usage API, in the tenancy's home region.
+    region = signer.region
+    tenant = signer.tenancy_id
+    check_region(region, tenant or "")
+    if cfg.get("TENANCY_OCID", tenant) != tenant or cfg.get("HOME_REGION", region) != region:
+        raise ValueError("Deploy copyusagereport in the configured tenancy and home region")
+    settings = Settings.from_config(cfg, tenancy_ocid=tenant)
     options = {"signer": signer, "retry_strategy": oci.retry.DEFAULT_RETRY_STRATEGY}
-    home = {"region": cfg.get("HOME_REGION") or signer.region}
-    result = Collector(
-        settings,
-        source_store=oci.object_storage.ObjectStorageClient(home, **options),
-        dest_store=oci.object_storage.ObjectStorageClient({"region": signer.region}, **options),
-        usage_query=usage_query(oci.usage_api.UsageapiClient(home, **options), settings),
-    ).run()
+    home = {"region": region}
+    store = oci.object_storage.ObjectStorageClient(home, **options)
+    query = None
+    if settings.cost_source == "usage_api":
+        query = usage_query(oci.usage_api.UsageapiClient(home, **options), settings)
+    result = Collector(settings, source_store=store, dest_store=store, usage_query=query).run()
     summary = json.dumps(result.as_dict())
     logging.getLogger("finops").info("result %s", summary)
     # Exceptions are left to propagate, so a failed run counts as a failed invocation.

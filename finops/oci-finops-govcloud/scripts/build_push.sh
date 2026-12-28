@@ -28,4 +28,4 @@ args=(--platform linux/amd64 --tag "$image")
 
 "$engine" build "${args[@]}" "$root/function"
 "$engine" push "$image"
-printf '\nfunction_image = "%s"\n' "$image"
+printf '\nFunction image: %s\n' "$image"

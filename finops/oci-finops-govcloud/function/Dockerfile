@@ -10,7 +10,7 @@ COPY requirements.txt .
 RUN python3.11 -m venv /opt/venv \
  && /opt/venv/bin/pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" -r requirements.txt \
  && rm -f requirements.txt
-COPY func.py collector.py focus_schema.py ./
+COPY func.py collector.py focus_schema.py gov_regions.py ./
 RUN chmod -R a+rX /function /opt/venv
 ENV PYTHONPATH=/function PYTHONDONTWRITEBYTECODE=1
 USER fn
