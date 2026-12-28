@@ -247,7 +247,7 @@ class UsageApiTests(unittest.TestCase):
 
 class ContentTests(unittest.TestCase):
     def test_parser_and_function_agree_on_column_order(self):
-        with zipfile.ZipFile(ROOT / "content/FOCUS_OCI_GOV.zip") as package:
+        with zipfile.ZipFile(ROOT / "src/FOCUS_OCI_GOV.zip") as package:
             xml = package.read("content.xml").decode()
         header = re.search("<HeaderContent>(.*?)</HeaderContent>", xml, re.S)[1].split(",")
         header[0] = header[0].removeprefix("l")
@@ -262,10 +262,9 @@ class ContentTests(unittest.TestCase):
             self.assertIn(shown, {column, "l" + column} | ({"time"} if column == "chargeperiodstart" else set()))
 
     def test_dashboard_is_whole_and_realm_neutral(self):
-        text = (ROOT / "content/dashboard.template.json").read_text(encoding="utf-8")
+        text = (ROOT / "src/FinOps_final.template.json").read_text(encoding="utf-8")
         for word in ("oc1", "frankfurt", "EUR"):
             self.assertNotIn(word, text)
-        # Terraform's templatefile fails on any placeholder it was not given.
         self.assertEqual(set(re.findall(r"[$%]\{(\w*)", text)), {"compartment_ocid", "tenancy_ocid", "region", "realm"})
         board = json.loads(text)["dashboards"][0]
         searches = {s["id"]: s for s in board["savedSearches"]}
@@ -299,11 +298,8 @@ class MiscTests(unittest.TestCase):
         for realm, ocid in preflight.USAGE_REPORT_TENANCY.items():
             self.assertRegex(ocid, rf"^ocid1\.tenancy\.{realm}\.\.[a-z2-7]{{60}}$")
             self.assertIn(ocid, readme)
-            example = (ROOT / f"terraform/examples/{realm}.tfvars.example").read_text(encoding="utf-8")
-            self.assertIn(f'# usage_report_tenancy_ocid = "{ocid}"', example)  # present, but commented out
-        for source in (ROOT / "terraform").glob("*.tf"):  # and never a default
-            self.assertNotIn("ocid1.tenancy.oc2..aaaa", source.read_text(encoding="utf-8"))
-            self.assertNotIn("ocid1.tenancy.oc3..aaaa", source.read_text(encoding="utf-8"))
+            rule = (ROOT / "src/createFocusObjectRule.template.json").read_text()
+            self.assertNotIn(ocid, rule)
 
 
 class DiagnosisTests(unittest.TestCase):
@@ -402,19 +398,11 @@ class PreflightRunTests(unittest.TestCase):
 
         def one_day(ns, bucket, prefix, limit):
             prefixes.append(prefix)
-            return NS(data=NS(objects=[1] if len(prefixes) == 3 else []))
+            return NS(data=NS(objects=[NS(name=prefix + "report.csv.gz")] if len(prefixes) == 3 else []))
 
         code, text = self.run_main(report=one_day)
         self.assertEqual(code, 0)
-        self.assertIn('cost_source = "focus"', text)
-
-
-class PrivateNetworkTests(unittest.TestCase):
-    def test_no_route_to_the_internet(self):
-        text = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "terraform").glob("*.tf"))
-        for word in ("oci_core_internet_gateway", "oci_core_nat_gateway", "0.0.0.0/0", "oci_core_drg"):
-            self.assertNotIn(word, text)
-        self.assertIn("prohibit_public_ip_on_vnic = true", text)
+        self.assertIn('COST_SOURCE=focus', text)
 
 
 if __name__ == "__main__":

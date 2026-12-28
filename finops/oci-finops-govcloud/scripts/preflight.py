@@ -16,11 +16,10 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
-GOV_REGIONS = {
-    "us-langley-1": "oc2", "us-luke-1": "oc2",
-    "us-gov-ashburn-1": "oc3", "us-gov-chicago-1": "oc3", "us-gov-phoenix-1": "oc3",
-}
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "function"))
+from gov_regions import GOV_REGIONS
 
 # DOCUMENTED CANDIDATES. Oracle publishes these for Fusion usage reports, not for infrastructure
 # cost reports: https://docs.oracle.com/en-us/iaas/Content/fusion-applications/usage-metrics.htm
@@ -130,7 +129,7 @@ def connect(args):
         config = oci.config.from_file(args.config_file, args.profile)
         return config, {}
     if args.auth == "cloud_shell":
-        config = oci.config.from_file(os.environ["OCI_CONFIG_FILE"], os.environ["OCI_CONFIG_PROFILE"])
+        config = oci.config.from_file(os.environ["OCI_CONFIG_FILE"], os.environ.get("OCI_CONFIG_PROFILE", "DEFAULT"))
         with open(config["delegation_token_file"], encoding="utf-8") as handle:
             signer = oci.auth.signers.InstancePrincipalsDelegationTokenSigner(delegation_token=handle.read().strip())
         return {"region": config.get("region", signer.region), "tenancy": config["tenancy"]}, {"signer": signer}
@@ -155,7 +154,7 @@ def attempt(label, action):
 def probe_reports(store, namespace, tenancy, now):
     """({source: bool}, [errors])"""
     # A whole week, so one missing day does not read as "no FOCUS here".
-    week = [f"FOCUS Reports/{now - timedelta(days=back):%Y/%m/%d}/" for back in range(2, 9)]
+    week = [f"FOCUS Reports/{now - timedelta(days=back):%Y/%m/%d}/" for back in range(1, 8)]
     found, errors = {}, []
     for source, label, prefixes in (("focus", "FOCUS Reports/, last week", week),
                                     ("cost_csv", "reports/cost-csv/", ["reports/cost-csv/"])):
@@ -165,7 +164,7 @@ def probe_reports(store, namespace, tenancy, now):
             if error:
                 errors.append(error)
                 break
-            if page.objects:
+            if any(o.name.endswith((".csv", ".csv.gz")) for o in page.objects or []):
                 found[source] = True
                 break
         if not error:
@@ -200,6 +199,9 @@ def main():
         say("WARN", f"home region is {home}; deploy there, because cost data lives in the home region")
     else:
         say("ok", f"home region is {home}")
+    if home and GOV_REGIONS.get(home) != realm:
+        say("FAIL", "home region is outside the selected realm")
+        return 1
     home_config = dict(config, region=home or region)
 
     store = oci.object_storage.ObjectStorageClient(home_config, **extra)
@@ -223,10 +225,10 @@ def main():
         info, _ = attempt("Log Analytics", lambda: analytics.get_namespace(own_namespace).data)
         if info is not None:
             say("ok" if info.is_onboarded else "FAIL", f"Log Analytics onboarded: {info.is_onboarded}")
-    scheduler = oci.resource_scheduler.ScheduleClient(config, **extra)
-    _, error = attempt("Resource Scheduler", lambda: scheduler.list_schedules(compartment_id=tenancy, limit=1))
+    _, error = attempt("Resource Scheduler", lambda: oci.resource_scheduler.ScheduleClient(
+        config, **extra).list_schedules(compartment_id=tenancy, limit=1))
     if error:
-        say("INFO", "  if this is not a permission gap, set schedule_enabled = false and run scripts/invoke.sh from cron")
+        say("INFO", "  if this is not a permission gap, check regional availability before adding a schedule")
     else:
         say("ok", "Resource Scheduler answers in this region")
 
@@ -246,7 +248,7 @@ def main():
     if not choice:
         print("No usable cost source yet.")
         return 1
-    print(f'cost_source = "{choice}"' + ("   # provisional: report access is unresolved" if unresolved else ""))
+    print(f'COST_SOURCE={choice}' + ("   # provisional: report access is unresolved" if unresolved else ""))
     return 2 if unresolved else 0
 
 
