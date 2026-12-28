@@ -29,6 +29,10 @@ export NS="$(oci os ns get --region "$REGION" --query data --raw-output)"
 
 Open **Storage → Object Storage → Buckets → Create bucket**. Select the FinOps compartment. Name the Standard bucket `Cost_Usage_Reports`, keep visibility private and enable **Emit object events**. Reserve the empty bucket for this feed. Record its namespace, name and URL. Check the namespace against `$NS`. [Bucket example][fig4]
 
+**Encryption and access evidence.** Check the authorization to operate (ATO) requirements before the first write. If customer-managed encryption is required, [assign the approved regional Vault key to the bucket](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets_topic-To_assign_a_Vault_master_encryption_key_to_a_bucket.htm) and verify the service has permission to use it. Record the key OCID and encryption settings. Never export key material.
+
+In the [bucket’s Logs panel](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/create-log.htm), enable **Read Access Events** and **Write Access Events** separately. Select an approved OCI Logging log group, limit access and set retention per your audit requirements. In step 7, verify both a collector write and a Log Analytics read. Keep the log identifiers and timestamps with the deployment evidence.
+
 ## 2. Set up IAM policies
 
 In **Identity & Security → Domains → your domain → Dynamic groups**, add the two groups below. Use a dedicated compartment, since the first rule matches every function in it. For shared compartments, restrict membership to the specific function OCID after creation. Use your domain-qualified names where required.
@@ -114,6 +118,29 @@ In **FinOpsX86 → Create function**, choose **existing image**, select the imag
 | `DEST_NAMESPACE` | Value of `$NS` |
 | `DEST_BUCKET` | `Cost_Usage_Reports` |
 
+### Configure failure alerts before scheduling
+
+[Scheduled functions run in detached mode](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsschedulingfunctions-about.htm). Step 9 monitors spending. Use a separate notification path for failed runs.
+
+1. In **Notifications → Topics**, create `FinOpsCollectorFailures` in the dedicated FinOps compartment. Add an approved operations subscription and confirm it. Publish a non-sensitive test message and verify receipt. Failure records can contain error details.
+2. In **Functions → Applications → FinOpsX86 → Logs**, choose **Function Invocation Logs → Enable Log**. Select the approved OCI Logging group and retention. [Function invocation logs](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsexportingfunctionlogfiles.htm) cover all functions in that application. Restrict access to report names and cost summaries.
+3. Have IAM review the policy below. Oracle uses the **application principal** (`fnapp`) to [deliver detached invocation results](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsinvokingfunctions.htm). Replace `<FinOps>` with the topic compartment name or path and `<FinOps compartment OCID>` with the application compartment OCID. This example limits [Notifications access](https://docs.oracle.com/en-us/iaas/Content/Identity/policyreference/notificationpolicyreference.htm) to publishing. It covers applications and topics in the specified compartments, so use dedicated compartments.
+
+```text
+Allow any-user to use ons-topics in compartment <FinOps> where all {request.principal.type = 'fnapp', request.principal.compartment.id = '<FinOps compartment OCID>', request.permission = 'ONS_TOPIC_PUBLISH'}
+```
+
+4. Edit `copyusagereport`. In the detached invocation settings, set **Failure destination → Notifications** to `FinOpsCollectorFailures`. Check the detached timeout separately from the synchronous timeout. Save and reopen the function to verify the topic.
+5. In an approved test environment, invoke a disposable test function in detached mode with the same destination and a controlled error. Match the invocation record in the logs with the received notification. A topic test alone only proves subscription delivery. The step 7 helper invokes synchronously and does not exercise this destination.
+
+**Optional direct publishing.** Only if function code itself publishes messages, the `fnfunc` dynamic group from step 2 would also need the following grant. The current collector relies on the platform for delivery and does not need this additional grant.
+
+```text
+Allow dynamic-group dg-fn-copy-CUR-reports to use ons-topics in compartment <FinOps> where request.permission = 'ONS_TOPIC_PUBLISH'
+```
+
+### Schedule and monitor the daily run
+
 Under **copyusagereport → Schedules → Add schedule**, set a daily invocation. Set the first run after step 7 so the live rule sees the first upload. Follow [Oracle’s schedule permissions](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsschedulingfunctions-about.htm) for the specific schedule OCID. For a schedule-specific dynamic group named `FinOpsDaily`, use the matching rule and policy below in the dedicated compartment.
 
 ```text
@@ -126,6 +153,8 @@ Allow dynamic-group FinOpsDaily to manage functions-family in compartment <FinOp
 
 If scheduling is unavailable, verify the manual run in step 7 and leave recurring operation unconfirmed. [Schedule example][fig6]
 
+**Catch missed runs.** A schedule that never starts cannot send a failure record. After observing a normal cycle, configure a Monitoring absence alarm on `oci_faas` → `FunctionInvocationCount`, filtered by the collector’s `resourceId`. Allow one daily interval plus a delay margin. Confirm a scheduled invocation appears in the logs, since manual invocations can also satisfy the alarm. If an expected alert is missing, inspect [FunctionDetachedDeliveries](https://docs.oracle.com/en-us/iaas/Content/Functions/Reference/functionsmetrics.htm) for the failure destination’s status and error message where available.
+
 ## 4. Create a Log Analytics log group
 
 Go to **Observability & Management → Log Analytics → Administration → Log Groups → Create Log Group**. Select the FinOps compartment and create `FinOps`. Record the Log Analytics group OCID. A service Logging group has a different OCID type. [Log group example][fig7]
@@ -136,7 +165,7 @@ Download [FOCUS_OCI_GOV.zip](src/FOCUS_OCI_GOV.zip). In **Log Analytics → Admi
 
 ## 6. Create the stream
 
-Go to **Analytics & AI → Streaming → Stream Pools → Create Stream Pool**. Use an approved public service endpoint as required for [object collection](https://docs.oracle.com/en-us/iaas/log-analytics/doc/collect-logs-from-your-oci-object-storage-bucket.html). Create a dedicated stream inside that pool. Record the **stream OCID**, separate from the pool OCID. [Stream pool example][fig9]
+Go to **Analytics & AI → Streaming → Stream Pools → Create Stream Pool**. Use an approved public service endpoint as required for [object collection](https://docs.oracle.com/en-us/iaas/log-analytics/doc/collect-logs-from-your-oci-object-storage-bucket.html). If required by the ATO, [select the approved Vault key when creating the pool](https://docs.oracle.com/en-us/iaas/Content/KeyManagement/Tasks/assigningkeys_topic-To_assign_a_key_to_a_new_stream_pool.htm) and confirm the service has key access. Create a dedicated stream inside that pool and set **stream retention to 48 hours**, as Oracle recommends for object collection. Retention of bucket objects and audit logs is configured separately. Record the **stream OCID**, separate from the pool OCID. [Stream pool example][fig9]
 
 ## 7. Create the Log Analytics object rule
 
@@ -165,6 +194,23 @@ In **Log Explorer** choose the FinOps group, expand the time range to the last s
 ```
 
 Compare the same period and currency against the input before relying on the dashboard.
+
+### Backfill missing history
+
+The function setting `LOOKBACK_DAYS` defaults to `7` and accepts `1` through `365`. For a 30-day backfill, set it to `30` in the function configuration before invoking. Keep the same source, bucket and log group. Check source availability and the collection rule first.
+
+- `focus` scans UTC date folders from the lookback date through today. `cost_csv` filters by object creation time. Both defer recently modified files for `MIN_AGE_HOURS` (default 24).
+- `usage_api` skips recent days according to `SETTLE_DAYS` (default 3). Keep the lookback at least that large.
+- Run one invocation at a time until `remaining` is zero. Review `too_new`, `empty_days` and `changed_after_copy` separately. Verify ingestion and totals for the requested dates, then restore the normal lookback. A successful invocation can still leave gaps.
+
+### Correct a previously loaded report
+
+**Log Analytics appends records. Replaying data without first purging its original records can double-count spend.** A nonempty `changed_after_copy` lists source files whose current ETags differ from those recorded at copy time. The collector flags these files and skips replacement. Increasing the lookback alone will not refresh them.
+
+1. Pause scheduled collection and wait for in-flight work to finish. Map the affected files to their destination objects and ingested records. Preserve the originals, ETags, counts and totals under the applicable retention rules.
+2. Have an authorized administrator verify the scope in Log Explorer. Follow [Oracle’s purge procedure](https://docs.oracle.com/en-us/iaas/log-analytics/doc/manage-storage.html) with a precise query, compartment and cutoff. A cutoff alone can include unrelated logs. If the affected rows cannot be isolated or deletion is prohibited, stop and use an isolated rebuild with separate reporting scope.
+3. Verify the approved purge completed **before replay**. The collector skips existing destination keys. After checking retention and holds, have the storage administrator remove only the corresponding staged copies from the active bucket so the next run can create fresh objects. Keep the collector’s permissions unchanged.
+4. Ensure the lookback includes the affected reports. Invoke once, confirm new object events and reconcile the reloaded period against the source. Restore the usual window and resume scheduling only after the totals agree.
 
 ## 8. Import the FOCUS dashboard
 
