@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "function"))
 from gov_regions import GOV_REGIONS
+from collector import DEFAULT_GROUP_BY, usage_options
 
 # DOCUMENTED CANDIDATES. Oracle publishes these for Fusion usage reports, not for infrastructure
 # cost reports: https://docs.oracle.com/en-us/iaas/Content/fusion-applications/usage-metrics.htm
@@ -172,12 +173,16 @@ def probe_reports(store, namespace, tenancy, now):
     return found, errors
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def add_auth_arguments(parser):
     parser.add_argument("--auth", choices=("cloud_shell", "config", "instance_principal"), default="config")
     parser.add_argument("--profile", default="DEFAULT")
     parser.add_argument("--config-file", default="~/.oci/config")
     parser.add_argument("--report-namespace", default="bling", help="namespace that holds Oracle's cost reports")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_auth_arguments(parser)
     args = parser.parse_args()
 
     import oci
@@ -214,7 +219,7 @@ def main():
     details = oci.usage_api.models.RequestSummarizedUsagesDetails(
         tenant_id=tenancy, time_usage_started=day - timedelta(days=5), time_usage_ended=day - timedelta(days=4),
         granularity="DAILY", query_type="COST",
-        group_by="service,skuName,skuPartNumber,unit,compartmentId,compartmentName,region".split(","))
+        **usage_options(DEFAULT_GROUP_BY.split(",")))
     reply, _ = attempt("Usage API", lambda: usage.request_summarized_usages(details, limit=10).data)
     found["usage_api"] = bool(reply and reply.items)
     if reply is not None:

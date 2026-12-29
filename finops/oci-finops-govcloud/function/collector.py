@@ -26,11 +26,23 @@ csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 SOURCES = ("focus", "cost_csv", "usage_api")
 ROOT = "finops/"
-DEFAULT_GROUP_BY = ("service,skuName,skuPartNumber,unit,compartmentId,compartmentName,region")
+# COST includes currency automatically. Keep unit for quantities and the
+# compartment name for the dashboard filters. OCI allows four grouping keys.
+DEFAULT_GROUP_BY = "service,compartmentName,unit"
 
 
 class ConfigError(ValueError):
     pass
+
+
+def usage_options(groups):
+    """Request settings shared by the read-only probe and daily COST queries."""
+    if not groups or len(groups) > 4 or len(set(groups)) != len(groups):
+        raise ConfigError("USAGE_GROUP_BY requires 1 to 4 distinct keys")
+    options = {"group_by": list(groups)}
+    if any(key in ("compartmentId", "compartmentName", "compartmentPath") for key in groups):
+        options["compartment_depth"] = 6
+    return options
 
 
 class NoSourceData(RuntimeError):
@@ -86,8 +98,10 @@ class Settings:
         for key in ("tenancy_ocid", "dest_namespace", "dest_bucket"):
             if not getattr(settings, key):
                 raise ConfigError(f"{key.upper()} is not set")
-        if settings.cost_source == "usage_api" and settings.lookback_days < settings.settle_days:
-            raise ConfigError("LOOKBACK_DAYS must be at least SETTLE_DAYS for usage_api")
+        if settings.cost_source == "usage_api":
+            usage_options(settings.usage_group_by)
+            if settings.lookback_days < settings.settle_days:
+                raise ConfigError("LOOKBACK_DAYS must be at least SETTLE_DAYS for usage_api")
         return settings
 
 
