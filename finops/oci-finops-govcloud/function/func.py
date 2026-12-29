@@ -5,7 +5,7 @@ import logging
 import oci
 from fdk import response
 
-from collector import Collector, Settings
+from collector import Collector, Settings, usage_options
 from gov_regions import check_region
 
 logging.getLogger().setLevel(logging.INFO)
@@ -21,7 +21,7 @@ def usage_query(client, settings):
             time_usage_ended=end,
             granularity="DAILY",
             query_type="COST",
-            group_by=list(settings.usage_group_by),
+            **usage_options(settings.usage_group_by),
         )
         page = None
         while True:

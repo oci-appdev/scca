@@ -110,7 +110,7 @@ Read the last line. To check the exit code, run `echo $?` immediately after pref
 | Exit 2, `provisional` | Pause and follow the printed finding. Verify report access before choosing a fallback. |
 | Exit 1, no source, or a traceback | Stop. Check authentication, region and tenancy, resolve the reported error and repeat preflight. |
 
-**Example.** If FOCUS is readable but empty, CSV reports are found and the Usage API returns `400 InvalidParameter` about `groupBy`, follow the final `COST_SOURCE=cost_csv` result. The current probe requests seven grouping keys and [Oracle allows four](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm). The [function](function/func.py) only calls that API in `usage_api` mode. This error does not require a CSV policy change. Leave `usage_api` disabled if that check fails.
+**Example.** If FOCUS is readable but empty, CSV reports are found and the Usage API returns `400 InvalidParameter` about `groupBy`, follow the final `COST_SOURCE=cost_csv` result. Older versions requested seven grouping keys and [Oracle allows four](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm). The [function](function/func.py) only calls that API in `usage_api` mode. This error does not require a CSV policy change. Leave `usage_api` disabled if that check fails.
 
 Record the Oracle report namespace used by preflight (default `bling`, or your confirmed `--report-namespace` value). This differs from your destination namespace `NS`. For a 404, check the profile, home region, [report namespace and source bucket](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/list-cost-usage-report.htm) before reviewing permissions. Preflight cannot establish the deployed function's access.
 
@@ -118,6 +118,26 @@ Record the Oracle report namespace used by preflight (default `bling`, or your c
 
 1. Select the home region and FinOps compartment. Under **Developer Services → Functions → Applications → Create application**, enter `FinOpsX86`. Select **Generic_X86**, the approved VCN and a private subnet with service gateway access to Object Storage. [Create the application](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionscreatingapps.htm). If it already exists, verify its shape and network before reusing it.
 2. Open **Developer Services → Container Registry → Create repository**. Use the same compartment, name it `finops/copyusagereport` and select **Private**. If it exists, check its visibility and tags. This is an OCI image repository, separate from the SCCA Git checkout.
+
+#### Check one cost CSV before building
+
+For `cost_csv`, run [check_cost_csv.py](scripts/check_cost_csv.py) from `finops/oci-finops-govcloud` on an approved machine in the home region. Use the same identity and report namespace as 3A. For example, on an authorized Compute VM run:
+
+```bash
+python3 -B scripts/check_cost_csv.py --auth instance_principal
+```
+
+For Cloud Shell use `--auth cloud_shell`. For a local profile use `--auth config --profile YOUR_PROFILE`. Supply `--report-namespace NAME` if you used it in preflight.
+
+The check lists Oracle reports, selects the newest CSV created within seven days and last modified at least 24 hours ago, then downloads just that version and runs the collector's converter. It uses a private temporary directory and cleans up on normal completion or handled errors. Set `TMPDIR` to an approved location with space for both files. There are no OCI writes or function invocations. Object names, report rows and costs are omitted by default. Only use `--show-total` privately to check the raw sum of `cost/myCost` for a single-currency file.
+
+| Result | Next action |
+|---|---|
+| `PASS` (exit 0) | Review the creation date and row count. Proceed to 3C. This tests one file under your identity. Verify function access and ingestion in step 7. |
+| Exit 2 | No eligible file. Check publication dates if the seven-day window is empty. If recent files are still settling, retry after 24 hours from their last modification. |
+| Exit 1 | Resolve the reported error or empty file. A 412 can mean the selected version changed during the check. Rerun to select again. Keep reports and sensitive diagnostics inside the approved environment. |
+
+For step 2, an existing VM policy may help identify the Oracle reporting tenancy. Confirm the cross-tenancy target for your realm and verify the function dynamic group has its own access before relying on it.
 
 ### 3C. Build and push the image from a terminal
 
@@ -138,13 +158,13 @@ export REGISTRY="ocir.${REGION}.oci.oraclegovcloud.com"
 "$CONTAINER_ENGINE" login "$REGISTRY"
 ```
 
-After login succeeds, run [build_push.sh](scripts/build_push.sh) with **region, destination namespace, repository, tag**. The script builds [function/Dockerfile](function/Dockerfile) for `linux/amd64` and pushes the image. On restricted builders use approved mirrors. The script forwards `BASE_IMAGE` and `PIP_INDEX_URL` as build arguments if set, so use only credential-free values. If `1.0.1` already exists, replace it with an unused tag below and select that same tag in 3D.
+After login succeeds, run [build_push.sh](scripts/build_push.sh) with **region, destination namespace, repository, tag**. The script builds [function/Dockerfile](function/Dockerfile) for `linux/amd64` and pushes the image. On restricted builders verify access to the base image, Oracle Linux package repositories for `dnf`, the Python package index and the destination registry. Use approved mirrors. Setting a Python index does not configure `dnf`. The script forwards `BASE_IMAGE` and `PIP_INDEX_URL` as build arguments if set, so use only credential-free values. If `1.0.2` already exists, replace it with an unused tag below and select that same tag in 3D.
 
 ```bash
-bash scripts/build_push.sh "$REGION" "$NS" finops/copyusagereport 1.0.1
+bash scripts/build_push.sh "$REGION" "$NS" finops/copyusagereport 1.0.2
 ```
 
-**Checkpoint.** Look for `Function image:` followed by the full image path. In `us-langley-1` it should read `ocir.us-langley-1.oci.oraclegovcloud.com/<namespace>/finops/copyusagereport:1.0.1`. Verify the tag appears in Container Registry before continuing. This script stops after the push.
+**Checkpoint.** Look for `Function image:` followed by the full image path. In `us-langley-1` it should read `ocir.us-langley-1.oci.oraclegovcloud.com/<namespace>/finops/copyusagereport:1.0.2`. Verify the tag appears in Container Registry before continuing. This script stops after the push.
 
 ### 3D. Create and configure the function in the Console
 
@@ -289,6 +309,8 @@ Use one confirmed source from step 3A. The parser and dashboard remain the same 
 
 - `cost_csv` converts Oracle proprietary cost reports to the same parser layout. It uses the report access policy from step 2.
 - `usage_api` provides daily summaries without resource IDs or tags. Replace the report endorsement with `Allow dynamic-group dg-fn-copy-CUR-reports to read usage-report in tenancy`. This fallback cannot reliably reproduce detailed overage metrics. Reconcile snapshots against Cost Analysis.
+
+Version `1.0.2` uses `service,compartmentName,unit` in preflight and by default in the function. COST queries include currency automatically. Compartment grouping uses depth 6. SKU, region and compartment ID details can be absent and repeated compartment names can combine. Remove any old seven-key `USAGE_GROUP_BY` override before using this fallback. A function override accepts 1–4 distinct keys and does not affect preflight.
 
 ## Verification and source
 
