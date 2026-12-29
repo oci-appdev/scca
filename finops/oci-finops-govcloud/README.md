@@ -1,6 +1,6 @@
 # Mastering Cloud Cost Control with OCI Log Analytics in OC2 and OC3
 
-Follow the nine steps in [Oracle’s FinOps walkthrough](https://github.com/oracle-quickstart/oci-o11y-solutions/tree/d061a18e79e236919e8e86bd444fbd6b97e017de/knowledge-content/FinOps/files) for **one tenancy in its home region**. The Console creates and manages the resources. Cloud Shell prepares the import files and runs the object collection command. A daily function copies FOCUS reports into a private bucket. Object events reach Log Analytics through a dedicated stream, then feed the dashboard and alert.
+Follow the nine steps in [Oracle’s FinOps walkthrough](https://github.com/oracle-quickstart/oci-o11y-solutions/tree/d061a18e79e236919e8e86bd444fbd6b97e017de/knowledge-content/FinOps/files) for **one tenancy in its home region**. Use the Console to manage resources and an authorized CLI session to prepare the imports and create the object collection rule. A daily function writes cost data in the FOCUS parser layout to a private bucket. Object events reach Log Analytics through a dedicated stream, then feed the dashboard and alert.
 
 [Architecture][fig3] · [Dashboard][fig1] · [Overage alert][fig2]
 
@@ -9,14 +9,14 @@ Follow the nine steps in [Oracle’s FinOps walkthrough](https://github.com/orac
 - Choose the home region in both the Console and CLI. Repeat the entire walkthrough independently in each realm. Keep the function, bucket, stream, Log Analytics group and dashboard together in one dedicated compartment.
 - Confirm Log Analytics is onboarded and the services are authorized for this workload. **Live object collection requires a stream with a public endpoint.** A private stream endpoint is unsupported. If your boundary forbids that endpoint, stop before provisioning. Keep the bucket private and use a private function subnet with a service gateway to regional Oracle services.
 - Use an approved workstation or Cloud Shell with OCI CLI, the OCI Python SDK and Python 3.9+. Run commands from `finops/oci-finops-govcloud` in a local checkout. Use an approved Linux AMD64 container builder for the function.
-- Confirm native reports in **Billing & Cost Management → Cost and Usage Reports → FOCUS Reports**. Availability in government realms needs to be verified per tenancy. Only the function writes report objects. This guide does not transfer data between customer tenancies or realms.
+- Check **Billing & Cost Management → Cost and Usage Reports** for native FOCUS or proprietary CSV files. Step 3 identifies the available source for this tenancy. Only the function writes report objects. This guide does not transfer data between customer tenancies or realms.
 
 | Realm | Supported region identifiers |
 |---|---|
 | [OC2](https://docs.oracle.com/en-us/iaas/Content/gov-cloud/govfedramp.htm) | `us-langley-1`, `us-luke-1` |
 | [OC3](https://docs.oracle.com/en-us/iaas/Content/gov-cloud/govfeddod.htm) | `us-gov-ashburn-1`, `us-gov-chicago-1`, `us-gov-phoenix-1` |
 
-Set these values in the shell you will use throughout. Replace all angle-bracket fields before running commands.
+Use the same tenancy and identity for the CLI and preflight. On a Compute VM authorized for instance principals, run `export OCI_CLI_AUTH=instance_principal` first. For a named local profile, set `export OCI_CLI_PROFILE=YOUR_PROFILE`. Replace the placeholders and confirm the namespace lookup succeeds.
 
 ```bash
 export REGION='<home region identifier>'
@@ -88,37 +88,82 @@ Endorse dynamic-group dg-fn-copy-CUR-reports to read objects in tenancy usage-re
 
 ## 3. Create the function and schedule
 
-Use the [single-tenancy deployment scenario](https://github.com/mikarinneoracle/oci_usage_reports#deployment-scenarios) linked by Oracle. This directory supplies the government-compatible [copyusagereport function](function/) and uses the in-realm registry. Skip the upstream installer that creates its own networking and IAM.
+### 3A. Read the preflight result
 
-Check the source from the home region. This read-only check uses your operator identity. A successful listing cannot prove the function’s access.
+**Already have `COST_SOURCE=cost_csv`?** If the home region is correct and Log Analytics shows `True`, continue to **3B in the OCI Console**. Keep `cost_csv` for 3D. Leave [prepare.py](scripts/prepare.py) and [invoke.sh](scripts/invoke.sh) for step 7.
 
-```bash
-python3 scripts/preflight.py --auth cloud_shell
-```
+Run commands from `finops/oci-finops-govcloud` in the SCCA checkout. [Preflight](scripts/preflight.py) checks the selected identity. It creates no resources, writes no configuration and does not export shell variables. Run **one** command for your environment if you still need the check.
 
-For a local OCI profile, use `--auth config --profile YOUR_PROFILE`. Oracle’s [cost report examples](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/list-cost-usage-report.htm) use the namespace `bling` and your tenancy OCID as the source bucket name. If the Console shows another namespace, supply `--report-namespace NAME` and use that same value in the function. A 404 can indicate missing access or a missing resource. Check the profile, home region, namespace and bucket before reviewing IAM. Exit 1 means stop. Exit 2 means report access is unresolved. Do not automatically switch sources.
-
-In **Developer Services → Functions → Applications**, create `FinOpsX86` using the x86 shape and the private subnet. Confirm access to Object Storage through the service gateway. In **Container Registry**, create a private repository named `finops/copyusagereport`. Sign in to the regional registry using your approved credentials. Use approved image and package mirrors on restricted builders. Keep credentials out of build arguments.
-
-```bash
-export REGISTRY="ocir.$REGION.oci.oraclegovcloud.com"
-export CONTAINER_ENGINE=docker  # or podman
-"$CONTAINER_ENGINE" login "$REGISTRY"
-scripts/build_push.sh "$REGION" "$NS" finops/copyusagereport 1.0.1
-```
-
-In **FinOpsX86 → Create function**, choose **existing image**, select the image just pushed, name the function `copyusagereport`, set memory to 2048 MB and timeout to 300 seconds. Under **Configuration**, add the following literal values. Resolve shell variables before pasting.
-
-| Key | Value |
+| Environment | Command |
 |---|---|
-| `HOME_REGION` | Value of `$REGION` |
-| `TENANCY_OCID` | Value of `$TENANCY` |
-| `COST_SOURCE` | `focus` |
-| `REPORT_NAMESPACE` | Confirmed Oracle source namespace |
-| `DEST_NAMESPACE` | Value of `$NS` |
+| OCI Cloud Shell | `python3 scripts/preflight.py --auth cloud_shell` |
+| Compute VM with an authorized instance principal | `python3 scripts/preflight.py --auth instance_principal` |
+| Workstation with an OCI profile | `python3 scripts/preflight.py --auth config --profile YOUR_PROFILE` |
+
+Read the last line. To check the exit code, run `echo $?` immediately after preflight. Check the home region and Log Analytics onboarding separately, even on exit 0. If the home region differs, select it in the Console and CLI, update `REGION` and repeat the check there.
+
+| Result | Next action |
+|---|---|
+| Exit 0, `COST_SOURCE=cost_csv` | Use `cost_csv`. The function converts Oracle CSV reports to the `FOCUS_OCI` parser layout. Keep the report access policy from step 2. |
+| Exit 0, `COST_SOURCE=focus` | Use `focus` for native FOCUS files. Keep the report access policy from step 2. |
+| Exit 0, `COST_SOURCE=usage_api` | Review the [summary limitations and IAM requirements](#if-oracle-does-not-publish-focus-files-in-your-tenancy) before choosing this source. |
+| Exit 2, `provisional` | Pause and follow the printed finding. Verify report access before choosing a fallback. |
+| Exit 1, no source, or a traceback | Stop. Check authentication, region and tenancy, resolve the reported error and repeat preflight. |
+
+**Example.** If FOCUS is readable but empty, CSV reports are found and the Usage API returns `400 InvalidParameter` about `groupBy`, follow the final `COST_SOURCE=cost_csv` result. The current probe requests seven grouping keys and [Oracle allows four](https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costanalysisoverview.htm). The [function](function/func.py) only calls that API in `usage_api` mode. This error does not require a CSV policy change. Leave `usage_api` disabled if that check fails.
+
+Record the Oracle report namespace used by preflight (default `bling`, or your confirmed `--report-namespace` value). This differs from your destination namespace `NS`. For a 404, check the profile, home region, [report namespace and source bucket](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/list-cost-usage-report.htm) before reviewing permissions. Preflight cannot establish the deployed function's access.
+
+### 3B. Create the application and private repository in the Console
+
+1. Select the home region and FinOps compartment. Under **Developer Services → Functions → Applications → Create application**, enter `FinOpsX86`. Select **Generic_X86**, the approved VCN and a private subnet with service gateway access to Object Storage. [Create the application](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionscreatingapps.htm). If it already exists, verify its shape and network before reusing it.
+2. Open **Developer Services → Container Registry → Create repository**. Use the same compartment, name it `finops/copyusagereport` and select **Private**. If it exists, check its visibility and tags. This is an OCI image repository, separate from the SCCA Git checkout.
+
+### 3C. Build and push the image from a terminal
+
+Use an approved Linux AMD64 builder with Docker or Podman and the same checkout. If you switched shells, restore the values from **Before you begin**. For example, in OC2 Gov East use `export REGION=us-langley-1`. Obtain `NS` from the destination bucket in step 1 or the CLI. On a VM using [instance principal authentication](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/callingservicesfrominstances.htm), set `export OCI_CLI_AUTH=instance_principal` before the CLI namespace lookup. The Python auth flag applies only to preflight.
+
+Check the directory and variables first. Stop if any file or value is missing, or the namespace differs from the destination bucket.
+
+```bash
+ls scripts/build_push.sh function/Dockerfile function/func.yaml
+printf 'Region: %s\nDestination namespace: %s\n' "$REGION" "$NS"
+```
+
+Choose your installed engine. For [registry login](https://docs.oracle.com/en-us/iaas/Content/Registry/Tasks/registrypushingimagesusingthedockercli.htm), enter `<namespace>/<username>` or `<namespace>/<domain>/<username>` as applicable. Enter an OCI auth token at the password prompt. Keep the token out of commands, Git and build arguments.
+
+```bash
+export CONTAINER_ENGINE=docker  # use podman if installed instead
+export REGISTRY="ocir.${REGION}.oci.oraclegovcloud.com"
+"$CONTAINER_ENGINE" login "$REGISTRY"
+```
+
+After login succeeds, run [build_push.sh](scripts/build_push.sh) with **region, destination namespace, repository, tag**. The script builds [function/Dockerfile](function/Dockerfile) for `linux/amd64` and pushes the image. On restricted builders use approved mirrors. The script forwards `BASE_IMAGE` and `PIP_INDEX_URL` as build arguments if set, so use only credential-free values. If `1.0.1` already exists, replace it with an unused tag below and select that same tag in 3D.
+
+```bash
+bash scripts/build_push.sh "$REGION" "$NS" finops/copyusagereport 1.0.1
+```
+
+**Checkpoint.** Look for `Function image:` followed by the full image path. In `us-langley-1` it should read `ocir.us-langley-1.oci.oraclegovcloud.com/<namespace>/finops/copyusagereport:1.0.1`. Verify the tag appears in Container Registry before continuing. This script stops after the push.
+
+### 3D. Create and configure the function in the Console
+
+Open **Functions → Applications → FinOpsX86 → Functions** and select [Create from existing image](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionscreatingfunction-task.htm). Select the repository compartment, `finops/copyusagereport` and the tag from 3C. Name the function `copyusagereport`. Set **2048 MB** memory and **300 seconds** synchronous timeout to match [func.yaml](function/func.yaml). Create the function and record its **function OCID** for step 7.
+
+Under the function's **Configuration**, enter each key and its actual value. The Console does not expand shell variables. Save and reopen the configuration to verify it.
+
+| Key | Value to enter |
+|---|---|
+| `HOME_REGION` | Home region from 3A, for example `us-langley-1` |
+| `TENANCY_OCID` | Your own tenancy OCID from `TENANCY` |
+| `COST_SOURCE` | Only the value after `=` from 3A, for example `cost_csv` |
+| `REPORT_NAMESPACE` | Oracle report namespace from 3A, normally `bling` for file sources |
+| `DEST_NAMESPACE` | Your bucket namespace from `NS`, also used for the image path |
 | `DEST_BUCKET` | `Cost_Usage_Reports` |
 
-### Configure failure alerts before scheduling
+**Do not invoke the collector yet.** Configure failure alerts below, then complete steps 4–7. The live rule needs to be active before the first upload.
+
+### 3E. Configure failure alerts before scheduling
 
 [Scheduled functions run in detached mode](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsschedulingfunctions-about.htm). Step 9 monitors spending. Use a separate notification path for failed runs.
 
@@ -139,21 +184,7 @@ Allow any-user to use ons-topics in compartment <FinOps> where all {request.prin
 Allow dynamic-group dg-fn-copy-CUR-reports to use ons-topics in compartment <FinOps> where request.permission = 'ONS_TOPIC_PUBLISH'
 ```
 
-### Schedule and monitor the daily run
-
-Under **copyusagereport → Schedules → Add schedule**, set a daily invocation. Set the first run after step 7 so the live rule sees the first upload. Follow [Oracle’s schedule permissions](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsschedulingfunctions-about.htm) for the specific schedule OCID. For a schedule-specific dynamic group named `FinOpsDaily`, use the matching rule and policy below in the dedicated compartment.
-
-```text
-ALL {resource.type='resourceschedule', resource.id='<schedule OCID>'}
-```
-
-```text
-Allow dynamic-group FinOpsDaily to manage functions-family in compartment <FinOps>
-```
-
-If scheduling is unavailable, verify the manual run in step 7 and leave recurring operation unconfirmed. [Schedule example][fig6]
-
-**Catch missed runs.** A schedule that never starts cannot send a failure record. After observing a normal cycle, configure a Monitoring absence alarm on `oci_faas` → `FunctionInvocationCount`, filtered by the collector’s `resourceId`. Allow one daily interval plus a delay margin. Confirm a scheduled invocation appears in the logs, since manual invocations can also satisfy the alarm. If an expected alert is missing, inspect [FunctionDetachedDeliveries](https://docs.oracle.com/en-us/iaas/Content/Functions/Reference/functionsmetrics.htm) for the failure destination’s status and error message where available.
+**Next → Step 4.** Leave the daily schedule for [the end of step 7](#schedule-and-monitor-the-daily-run-after-the-manual-check).
 
 ## 4. Create a Log Analytics log group
 
@@ -169,7 +200,7 @@ Go to **Analytics & AI → Streaming → Stream Pools → Create Stream Pool**. 
 
 ## 7. Create the Log Analytics object rule
 
-From Cloud Shell in this directory, fill in [Oracle’s rule fields](src/createFocusObjectRule.template.json). The helper writes the two JSON files locally and checks their realm and regional identifiers. It has no OCI calls. Only continue after it succeeds. Keep generated files in the approved environment.
+From an authorized CLI session in `finops/oci-finops-govcloud`, fill in [Oracle’s rule fields](src/createFocusObjectRule.template.json). The helper writes the two JSON files locally and checks their realm and regional identifiers. It has no OCI calls. Only continue after it succeeds. Keep generated files in the approved environment.
 
 ```bash
 python3 scripts/prepare.py --region "$REGION" --tenancy "$TENANCY" \
@@ -185,7 +216,21 @@ oci log-analytics object-collection-rule create \
   --namespace-name "$NS" --region "$REGION"
 ```
 
-Verify `FocusObjectRule` is active and its Events rule exists. Invoke the function in the same region with `scripts/invoke.sh '<function OCID>'`. Check that `written` lists objects under `finops/focus/`. Files less than 24 hours old are deferred by default. Repeating the run with unchanged data should increment `already_present` without adding objects. A live rule processes new events. Avoid copying already ingested files again.
+Verify `FocusObjectRule` is active and its Events rule exists. With `REGION` still set to the home region, replace the placeholder with the function OCID from 3D and invoke once.
+
+```bash
+bash scripts/invoke.sh '<function OCID>'
+```
+
+Check `written` and the `Cost_Usage_Reports` bucket for the prefix matching the configured source.
+
+| `COST_SOURCE` | Expected object prefix |
+|---|---|
+| `cost_csv` | `finops/cost_csv/` |
+| `focus` | `finops/focus/` |
+| `usage_api` | `finops/usage_api/` |
+
+For CSV, preflight can find older files outside the default seven-day collection window. Check report dates if there are no candidates. Files modified within 24 hours are deferred by default (`too_new`). Repeating a successful run with unchanged data should increment `already_present` without adding objects. Verify the write and Log Analytics read in the bucket logs from step 1. A live rule processes new events. Avoid copying already ingested files again.
 
 In **Log Explorer** choose the FinOps group, expand the time range to the last seven days and run:
 
@@ -194,6 +239,22 @@ In **Log Explorer** choose the FinOps group, expand the time range to the last s
 ```
 
 Compare the same period and currency against the input before relying on the dashboard.
+
+### Schedule and monitor the daily run after the manual check
+
+Under **copyusagereport → Schedules → Add schedule**, set a daily invocation. Confirm the manual run and ingestion succeeded before enabling this schedule. Follow [Oracle’s schedule permissions](https://docs.oracle.com/en-us/iaas/Content/Functions/Tasks/functionsschedulingfunctions-about.htm) for the specific schedule OCID. For a schedule-specific dynamic group named `FinOpsDaily`, use the matching rule and policy below in the dedicated compartment.
+
+```text
+ALL {resource.type='resourceschedule', resource.id='<schedule OCID>'}
+```
+
+```text
+Allow dynamic-group FinOpsDaily to manage functions-family in compartment <FinOps>
+```
+
+If scheduling is unavailable, verify the manual run in step 7 and leave recurring operation unconfirmed. [Schedule example][fig6]
+
+**Catch missed runs.** A schedule that never starts cannot send a failure record. After observing a normal cycle, configure a Monitoring absence alarm on `oci_faas` → `FunctionInvocationCount`, filtered by the collector’s `resourceId`. Allow one daily interval plus a delay margin. Confirm a scheduled invocation appears in the logs, since manual invocations can also satisfy the alarm. If an expected alert is missing, inspect [FunctionDetachedDeliveries](https://docs.oracle.com/en-us/iaas/Content/Functions/Reference/functionsmetrics.htm) for the failure destination’s status and error message where available.
 
 ### Backfill missing history
 
@@ -224,7 +285,7 @@ Allow a daily collection cycle for metric publication. In **Monitoring → Alarm
 
 ## If Oracle does not publish FOCUS files in your tenancy
 
-The standard path above uses native FOCUS. If required, choose exactly one alternative after confirming availability. Use a clean bucket and separate log group when changing an existing feed to avoid duplicate spend.
+Use one confirmed source from step 3A. The parser and dashboard remain the same for converted CSV reports. Use a clean bucket and separate log group when changing an existing feed to avoid duplicate spend.
 
 - `cost_csv` converts Oracle proprietary cost reports to the same parser layout. It uses the report access policy from step 2.
 - `usage_api` provides daily summaries without resource IDs or tags. Replace the report endorsement with `Allow dynamic-group dg-fn-copy-CUR-reports to read usage-report in tenancy`. This fallback cannot reliably reproduce detailed overage metrics. Reconcile snapshots against Cost Analysis.
